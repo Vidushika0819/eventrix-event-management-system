@@ -1,94 +1,116 @@
-# 🚀 Eventrix - Advanced Event Management System
+# 🚀 Eventrix – University Event Management Platform
 
-[![GitHub contributors](https://img.shields.io/github/contributors/mihiran13/Itpm_Eventrix)](https://github.com/mihiran13/Itpm_Eventrix/graphs/contributors)
-[![GitHub stars](https://img.shields.io/github/stars/mihiran13/Itpm_Eventrix?style=social)](https://github.com/mihiran13/Itpm_Eventrix/stargazers)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+**Eventrix** is a full-stack MERN application for planning, registering for, and managing university events, with separate experiences for **Admins**, **Organizers** and **Students**.
 
-**Eventrix** is a full-stack MERN application designed to streamline event planning, registration, and management. Built for university ecosystems, it provides a seamless experience for administrators, organizers, and students.
+> Original team repository: [mihiran13/Itpm_Eventrix](https://github.com/mihiran13/Itpm_Eventrix)
 
----
+## 🌟 Features
 
-## 🌟 Key Features
+### 🛠️ Admin
+- User management (change roles, create/delete organizers) and category management
+- Admin dashboard statistics
 
-### 🛠️ Admin Dashboard
-- **User Management**: Oversee all users, organizers, and students.
-- **Analytics**: Real-time stats on event registrations and engagement.
-- **System Logs**: Audit trails for all critical system actions.
+### 📅 Organizer
+- Create, edit and manage events with image uploads (Cloudinary)
+- Session management (multiple sessions per event)
+- View event registrations and **check attendees in**
+- Organizer dashboard, announcements and surveys
 
-### 📅 Organizer Flow
-- **Event Creation**: Advanced event builder with image uploads (Cloudinary).
-- **Session Management**: Break down events into multiple sessions/workshops.
-- **Attendee Tracking**: Manage registrations and check-ins.
-
-### 🎓 Student Experience
-- **Discovery**: Search and filter events by category, date, and popularity.
-- **Registration**: Quick 1-click registration for events and specific sessions.
-- **Personalized Feed**: A social-media style feed for event updates and announcements.
-
----
+### 🎓 Student
+- Browse, search and save events
+- Event registration (with a payment simulation page) and "My Registrations" with QR code
+- Social feed, schedule, notifications and surveys
 
 ## 💻 Tech Stack
 
-### Frontend
-- **React.js**: Functional components with Hooks.
-- **State Management**: Redux Toolkit / Context API.
-- **Styling**: TailwindCSS & Custom CSS Modules.
-- **Icons**: React Icons (Lucide, FontAwesome).
+**Frontend:** React (Create React App), React Router, Axios, Formik + Yup, Recharts, Framer Motion, React Hot Toast, QR code generation/scanning, jsPDF, Context API (`AuthContext`), plain CSS
 
-### Backend
-- **Node.js & Express**: Scalable RESTful API architecture.
-- **MongoDB**: NoSQL database with Mongoose ODM.
-- **Authentication**: JWT & Google OAuth 2.0 (Passport.js).
-- **Security**: Helmet, Rate Limiting, XSS Protection.
-- **Testing**: Jest & Supertest for E2E and Unit testing.
+**Backend:** Node.js, Express, MongoDB with Mongoose, JWT, Google OAuth 2.0 (Passport.js / Google Auth Library), Cloudinary (Multer), Nodemailer
 
----
+**Security:** Helmet, `express-rate-limit`, `xss-clean`, `express-validator`, bcrypt
+
+**Testing / CI:** Playwright end-to-end tests (`frontend/e2e-tests`: auth, admin, organizer, student and event flows) run by a **GitHub Actions** workflow (`.github/workflows/playwright.yml`). Jest and Supertest are installed for the backend.
 
 ## 👥 Team & Contributions
-
 | Member | Role | Responsibilities |
 | :--- | :--- | :--- |
 | **Yositha Mihiran** | Project Lead / Backend | Core API, Admin Security, System Architecture |
-| **Vidushika Madhushani** | Frontend Engineer | Organizer Dashboard, Event Management UI |
+| **Vidushika Madhushani** | Organizer Flow (Frontend + Backend) | Organizer dashboard, event & session management, registrations and attendee tracking (React UI and Express APIs) |
 | **O.K.D. Sithmi Kaushalya** | UX / Frontend | Student Portal, Registration Flow, Social Feed |
 
----
+## 📁 Project Structure
+```
+├── backend/
+│   ├── config/  controllers/  middleware/  models/  routes/  utils/
+│   └── server.js
+├── frontend/
+│   ├── e2e-tests/        # Playwright tests
+│   └── src/ (pages/, components/, context/, services/)
+└── .github/workflows/playwright.yml
+```
 
 ## 🚀 Getting Started
 
 ### Prerequisites
-- Node.js (v18+)
-- MongoDB Atlas Account
-- Cloudinary API Keys
+- Node.js 18+ (CI uses Node 20)
+- MongoDB (Atlas or local)
+- Cloudinary account (image uploads) and Google OAuth credentials (Google sign-in)
 
-### Installation
+### 1. Clone
+```bash
+git clone https://github.com/Vidushika0819/eventrix-event-management-system.git
+cd eventrix-event-management-system
+```
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/mihiran13/Itpm_Eventrix.git
-   ```
+### 2. Backend (runs on port 5000 by default)
+```bash
+cd backend
+npm install
+```
+Create `backend/.env`:
+```
+PORT=5000
+NODE_ENV=development
+MONGODB_URI=
+JWT_SECRET=
+JWT_EXPIRE=
+JWT_COOKIE_EXPIRE=
+CLIENT_URL=http://localhost:3000
+CLOUDINARY_CLOUD_NAME=
+CLOUDINARY_API_KEY=
+CLOUDINARY_API_SECRET=
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+GOOGLE_CALLBACK_URL=
+SMTP_HOST=
+SMTP_PORT=
+SMTP_EMAIL=
+SMTP_PASSWORD=
+FROM_EMAIL=
+FROM_NAME=
+```
+```bash
+npm run dev
+```
 
-2. **Setup Backend**
-   ```bash
-   cd backend
-   npm install
-   # Create .env file with your variables
-   npm run dev
-   ```
+### 3. Frontend (runs on port 3000)
+Create `frontend/.env`:
+```
+REACT_APP_API_URL=http://localhost:5000/api
+REACT_APP_GOOGLE_CLIENT_ID=
+```
+```bash
+cd ../frontend
+npm install
+npm start
+```
 
-3. **Setup Frontend**
-   ```bash
-   cd ../frontend
-   npm install
-   npm start
-   ```
-
----
-
-## 📸 Screenshots
-*(Add screenshots here for a 100% mark)*
-
----
+### 4. Run end-to-end tests
+```bash
+cd frontend
+npx playwright install chromium
+npm run test:e2e
+```
 
 ## 📄 License
-Distributed under the MIT License. See `LICENSE` for more information.
+MIT License. See `LICENSE`.
